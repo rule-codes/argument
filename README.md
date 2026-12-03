@@ -1,6 +1,6 @@
 # argument
 
-Use this package when you need the vocabulary for describing a command line, not a parser: you declare positionals, options, flags, groups and subcommands as values, collect them in an `Argument.Schema.Definition<Root, Nodes>` (written with its `Argument.Schema.Builder` block, which chains the nodes into `Argument.Schema.Pair` values), and walk them with your own `Argument.Schema.Visitor`. It also supplies the shared building blocks a parser reports in, such as `Argument.Name`, `Argument.Arity`, `Argument.Token`, `Argument.Position` and `Argument.Error`. To parse argv, render help or run a command, use the sibling composition package swift-arguments, which builds on these types.
+Use this package when you need the vocabulary for describing a command line, not a parser: you declare positionals, options, flags, groups and subcommands as values, collect them in an `Argument.Schema.Definition<Root, Nodes>` (written with its `Argument.Schema.Builder` block, which chains the nodes into `Argument.Schema.Pair` values), and walk them with your own `Argument.Schema.Visitor`. It also supplies the shared building blocks a parser reports in, such as `Argument.Name`, `Argument.Arity`, `Argument.Token`, `Argument.Position` and `Argument.Error`, and `Argument.Codable` for values that convert to and from one argument. To parse argv, render help or run a command, use the composition package command, which builds on these types.
 
 ## Laws
 
@@ -11,3 +11,4 @@ Use this package when you need the vocabulary for describing a command line, not
 - A checked `Argument.Name.Long` starts with an ASCII letter, followed only by ASCII letters, ASCII digits and hyphens. A checked `Argument.Name.Short` is one ASCII letter or digit. The `_unchecked` initializers skip these checks. The `literal` factories run them and stop the program on an invalid name.
 - `Argument.Option.environment` holds only the name of an environment variable. The `Argument.Environment.Variable.Name` initializer stores that name's underlying string.
 - Every `Argument.Error` has severity `.error`.
+- `Argument.Parseable.init?(argument:)` returns nil for text it cannot convert; an `Optional` parses as its wrapped type, and serializes `nil` as the empty string.

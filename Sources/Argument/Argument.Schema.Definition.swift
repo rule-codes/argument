@@ -1,12 +1,19 @@
 extension Argument.Schema {
 
-    public struct Definition<Root: Sendable>: Sendable {
+    public struct Definition<Root: Sendable, Nodes: Argument.Schema.Node>: Sendable {
 
-        public let nodes: [any Argument.Schema.Node]
+        public let nodes: Nodes
 
         @inlinable
-        public init(nodes: [any Argument.Schema.Node]) {
+        public init(nodes: Nodes) {
             self.nodes = nodes
+        }
+
+        @inlinable
+        public init<Failure: Swift::Error>(
+            @Argument.Schema.Builder nodes: () throws(Failure) -> Nodes
+        ) throws(Failure) {
+            self.nodes = try nodes()
         }
     }
 }
@@ -17,8 +24,6 @@ extension Argument.Schema.Definition {
     public func accept<Visitor: Argument.Schema.Visitor>(
         _ visitor: inout Visitor
     ) throws(Visitor.Failure) {
-        for node in nodes {
-            try node.accept(&visitor)
-        }
+        try nodes.accept(&visitor)
     }
 }

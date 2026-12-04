@@ -38,6 +38,7 @@ extension `Argument.Arity Tests` {
                     case .exactly(let stored), .atMost(let stored), .atLeast(let stored):
                         #expect(stored.rawValue == raw)
                         #expect("\(stored)" == "\(raw)")
+
                     case .range, .count:
                         Issue.record("Expected an arity with a single count bound")
                     }

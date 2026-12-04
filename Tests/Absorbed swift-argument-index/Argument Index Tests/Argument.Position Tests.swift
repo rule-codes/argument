@@ -6,8 +6,6 @@
     import Index
     import Ordinal
     import Tagged
-    @testable import Argument
-
     extension Argument.Position {
         @Suite("Argument.Position")
         struct Test {

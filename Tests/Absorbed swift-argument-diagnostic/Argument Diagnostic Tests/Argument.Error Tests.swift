@@ -3,8 +3,6 @@
     import Testing
 
     import Argument
-    @testable import Argument
-
     extension Argument.Error {
         @Suite("Argument.Error")
         struct Test {

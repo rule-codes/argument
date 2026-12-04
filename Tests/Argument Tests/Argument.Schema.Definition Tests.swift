@@ -9,7 +9,7 @@ extension Argument.Schema.Definition<Fixture, Argument.Schema.Empty> {
     @Suite
     struct `Argument schemas visit declared nodes in order` {
         @Suite
-        struct `Schema traversal preserves declaration order and handles empty or mixed nodes` {
+        struct Unit {
             @Test func `accept walks nodes in declaration order`() throws(Argument.Name.Long.Error) {
                 let count = try Argument.Name.Long("count")
                 let verbose = try Argument.Name.Long("verbose")
@@ -48,8 +48,8 @@ extension Argument.Schema.Definition<Fixture, Argument.Schema.Empty> {
             }
         }
 
-        @Suite struct `No argument schema definition boundary cases are defined` {}
+        @Suite struct `Edge Case` {}
 
-        @Suite struct `No argument schema definition integration cases are defined` {}
+        @Suite struct Integration {}
     }
 }

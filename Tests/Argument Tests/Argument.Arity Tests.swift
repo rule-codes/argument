@@ -6,7 +6,7 @@ enum `Argument.Arity Tests` {}
 extension `Argument.Arity Tests` {
     @Suite
     struct `Argument arities distinguish exact counts and range bounds` {
-        @Suite struct `Argument arity equality distinguishes cases and stored range bounds` {
+        @Suite struct Unit {
             @Test func `Exact arity differs from every other arity case`() {
                 let exact: Argument.Arity = .exactly(1)
                 let atMost: Argument.Arity = .atMost(2)
@@ -28,7 +28,7 @@ extension `Argument.Arity Tests` {
             }
         }
 
-        @Suite struct `Arity bounds preserve zero and counts above the signed limit` {
+        @Suite struct `Edge Case` {
             @Test(arguments: [UInt.zero, 1, UInt(Int.max), UInt(Int.max) + 1, UInt.max])
             func `Single arity bounds preserve their unsigned counts and decimal text`(_ raw: UInt) {
                 let bound = Cardinal(raw)
@@ -65,6 +65,6 @@ extension `Argument.Arity Tests` {
             }
         }
 
-        @Suite struct `No argument arity integration cases are defined` {}
+        @Suite struct Integration {}
     }
 }

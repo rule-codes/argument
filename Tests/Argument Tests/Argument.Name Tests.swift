@@ -7,7 +7,7 @@ enum `Argument.Name Tests` {}
 extension `Argument.Name Tests` {
     @Suite
     struct `Argument names expose their declared short and long forms` {
-        @Suite struct `Argument name variants and literal factories preserve validated forms` {
+        @Suite struct Unit {
             @Test func `short-only case exposes short, not long`() throws(Argument.Name.Short.Error) {
                 let name = Argument.Name.short(try .init("v"))
                 #expect(name.short?.character == "v")
@@ -61,8 +61,8 @@ extension `Argument.Name Tests` {
             }
         }
 
-        @Suite struct `No argument name boundary cases are defined` {}
+        @Suite struct `Edge Case` {}
 
-        @Suite struct `No argument name integration cases are defined` {}
+        @Suite struct Integration {}
     }
 }

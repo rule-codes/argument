@@ -5,7 +5,7 @@ import Testing
 extension Argument.Option<Int> {
     @Suite
     struct `Argument options preserve supplied fields and environment variable defaults` {
-        @Suite struct `Option construction retains fields and defaults to exactly one value` {
+        @Suite struct Unit {
             @Test func `initializer carries explicit fields`() {
                 let option = Argument.Option<Int>(
 
@@ -51,8 +51,8 @@ extension Argument.Option<Int> {
             }
         }
 
-        @Suite struct `No argument option boundary cases are defined` {}
+        @Suite struct `Edge Case` {}
 
-        @Suite struct `No argument option integration cases are defined` {}
+        @Suite struct Integration {}
     }
 }

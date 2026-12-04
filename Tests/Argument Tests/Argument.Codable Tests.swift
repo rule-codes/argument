@@ -19,9 +19,9 @@ struct `Argument.Codable Tests` {
     }
 
     @Test
-    func `Int round-trips through argumentDescription`() {
+    func `Int round-trips through argument`() {
         let value = 123
-        #expect(Int(argument: value.argumentDescription) == 123)
+        #expect(Int(argument: value.argument) == 123)
     }
 
     @Test
@@ -60,9 +60,9 @@ struct `Argument.Codable Tests` {
     }
 
     @Test
-    func `String argumentDescription is the string itself`() {
+    func `String argument is the string itself`() {
         let s = "hello world"
-        #expect(s.argumentDescription == "hello world")
+        #expect(s.argument == "hello world")
     }
 
     @Test
@@ -118,27 +118,27 @@ struct `Argument.Codable Tests` {
     }
 
     @Test
-    func `Optional<Int>.argumentDescription delegates to wrapped when some`() {
+    func `Optional<Int>.argument delegates to wrapped when some`() {
         let value: Int? = 42
-        #expect(value.argumentDescription == "42")
+        #expect(value.argument == "42")
     }
 
     @Test
-    func `Optional<Int>.argumentDescription is empty when none`() {
+    func `Optional<Int>.argument is empty when none`() {
         let value: Int? = nil
-        #expect(value.argumentDescription.isEmpty)
+        #expect(value.argument.isEmpty)
     }
 
     @Test
-    func `Optional<String>.argumentDescription delegates to wrapped when some`() {
+    func `Optional<String>.argument delegates to wrapped when some`() {
         let value: String? = "hello"
-        #expect(value.argumentDescription == "hello")
+        #expect(value.argument == "hello")
     }
 
     @Test
     func `Optional round-trips via Codable composition`() {
         let original: Int? = 99
-        let argv = original.argumentDescription
+        let argv = original.argument
         let parsed: Int?? = Int?.init(argument: argv)
         #expect(parsed == .some(.some(99)))
     }

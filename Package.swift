@@ -13,11 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Argument", targets: ["Argument"]),
-
-        .library(
-            name: "Argument Foundation Integration",
-            targets: ["Argument Foundation Integration"]
-        ),
         .library(name: "Argument Test Support", targets: ["Argument Test Support"]),
     ],
     traits: [
@@ -46,40 +41,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
-        .testTarget(
-            name: "Absorbed swift-argument-diagnostic Tests",
-            dependencies: [
-                .target(name: "Argument"),
-                .product(
-                    name: "Diagnostic",
-                    package: "diagnostic"
-                ),
-            ],
-            path: "Tests/Absorbed swift-argument-diagnostic"
-        ),
-        .testTarget(
-            name: "Absorbed swift-argument-index Tests",
-            dependencies: [
-                .target(name: "Argument"),
-                .product(
-                    name: "Index",
-                    package: "index"
-                ),
-                .product(
-                    name: "Byte",
-                    package: "byte"
-                ),
-                .product(
-                    name: "Ordinal",
-                    package: "ordinal"
-                ),
-                .product(
-                    name: "Tagged",
-                    package: "tagged"
-                ),
-            ],
-            path: "Tests/Absorbed swift-argument-index"
-        ),
         .target(
             name: "Argument",
             dependencies: [
@@ -114,13 +75,6 @@ let package = Package(
         ),
 
         .target(
-            name: "Argument Foundation Integration",
-            dependencies: [
-                .target(name: "Argument")
-            ],
-            path: "Sources/Argument Foundation Integration"
-        ),
-        .target(
             name: "Argument Test Support",
             dependencies: [
                 .target(name: "Argument")
@@ -132,6 +86,11 @@ let package = Package(
             dependencies: [
                 .target(name: "Argument"),
                 .target(name: "Argument Test Support"),
+                .product(name: "Diagnostic", package: "diagnostic"),
+                .product(name: "Index", package: "index"),
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Argument Tests"
         ),

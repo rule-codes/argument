@@ -6,7 +6,7 @@ extension Swift.Int: Argument.Codable {
     }
 
     @inlinable
-    public var argumentDescription: String {
+    public var argument: String {
         String(self)
     }
 }

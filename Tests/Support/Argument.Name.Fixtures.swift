@@ -1,6 +1,6 @@
 extension Argument.Name {
 
-    public static func longLiteral(_ string: Swift.String) -> Argument.Name {
+    public static func literal(long string: Swift.String) -> Argument.Name {
         do throws(Self.Long.Error) {
             return .long(try Self.Long(string))
         } catch {
@@ -8,7 +8,7 @@ extension Argument.Name {
         }
     }
 
-    public static func shortLiteral(_ character: Swift.Character) -> Argument.Name {
+    public static func literal(short character: Swift.Character) -> Argument.Name {
         do throws(Self.Short.Error) {
             return .short(try Self.Short(character))
         } catch {
@@ -16,7 +16,7 @@ extension Argument.Name {
         }
     }
 
-    public static func bothLiteral(short: Swift.Character, long: Swift.String) -> Argument.Name {
+    public static func literal(short: Swift.Character, long: Swift.String) -> Argument.Name {
         let shortName: Argument.Name.Short
         do throws(Self.Short.Error) {
             shortName = try Self.Short(short)
@@ -30,5 +30,20 @@ extension Argument.Name {
             longName = Self.Long(_unchecked: long)
         }
         return .both(short: shortName, long: longName)
+    }
+
+    @available(*, deprecated, renamed: "literal(long:)")
+    public static func longLiteral(_ string: Swift.String) -> Argument.Name {
+        literal(long: string)
+    }
+
+    @available(*, deprecated, renamed: "literal(short:)")
+    public static func shortLiteral(_ character: Swift.Character) -> Argument.Name {
+        literal(short: character)
+    }
+
+    @available(*, deprecated, renamed: "literal(short:long:)")
+    public static func bothLiteral(short: Swift.Character, long: Swift.String) -> Argument.Name {
+        literal(short: short, long: long)
     }
 }

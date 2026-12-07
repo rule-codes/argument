@@ -31,6 +31,13 @@ struct `Argument.Codable Tests` {
     }
 
     @Test
+    func `Cardinal parses a count and refuses a negative one`() {
+        #expect(Cardinal(argument: "42") == Cardinal(42))
+        #expect(Cardinal(argument: "-1") == nil)
+        #expect(Cardinal(argument: Cardinal(7).argument) == Cardinal(7))
+    }
+
+    @Test
     func `Int32 parses 32-bit range`() {
         #expect(Int32(argument: "100") == 100)
         #expect(Int32(argument: "-100") == -100)

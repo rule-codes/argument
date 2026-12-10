@@ -1,3 +1,5 @@
+public import Pair
+
 extension Argument.Schema {
 
     @resultBuilder
@@ -17,8 +19,8 @@ extension Argument.Schema {
         public static func buildPartialBlock<Accumulated: Argument.Schema.Node, Next: Argument.Schema.Node>(
             accumulated: Accumulated,
             next: Next
-        ) -> Argument.Schema.Pair<Accumulated, Next> {
-            Argument.Schema.Pair(accumulated, next)
+        ) -> Pair<Accumulated, Next> {
+            Pair(accumulated, next)
         }
     }
 }

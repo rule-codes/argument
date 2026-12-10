@@ -39,11 +39,13 @@ let package = Package(
             traits: ["Byte"]
         ),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/pair", branch: "main"),
     ],
     targets: [
         .target(
             name: "Argument",
             dependencies: [
+                .product(name: "Pair", package: "pair"),
                 .product(
                     name: "Diagnostic",
                     package: "diagnostic"

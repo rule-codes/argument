@@ -31,19 +31,4 @@ extension Argument.Name {
         }
         return .both(short: shortName, long: longName)
     }
-
-    @available(*, deprecated, renamed: "literal(long:)")
-    public static func longLiteral(_ string: Swift.String) -> Argument.Name {
-        literal(long: string)
-    }
-
-    @available(*, deprecated, renamed: "literal(short:)")
-    public static func shortLiteral(_ character: Swift.Character) -> Argument.Name {
-        literal(short: character)
-    }
-
-    @available(*, deprecated, renamed: "literal(short:long:)")
-    public static func bothLiteral(short: Swift.Character, long: Swift.String) -> Argument.Name {
-        literal(short: short, long: long)
-    }
 }

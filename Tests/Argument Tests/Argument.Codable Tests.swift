@@ -44,6 +44,13 @@ struct `Argument.Codable Tests` {
     }
 
     @Test
+    func `UInt16 parses a port and refuses what is out of its range`() {
+        #expect(UInt16(argument: "8080") == 8080)
+        #expect(UInt16(argument: "65536") == nil)
+        #expect(UInt16(argument: "-1") == nil)
+    }
+
+    @Test
     func `Int64 parses 64-bit range`() {
         #expect(Int64(argument: "9223372036854775000") == 9_223_372_036_854_775_000)
     }

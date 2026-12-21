@@ -9,6 +9,6 @@ Use this package when you need the vocabulary for describing a command line, not
 - `Argument.Schema.Definition.accept(_:)` visits each node once, in the order the nodes were written, and each node calls the one visitor method for its own kind. The first failure a visitor throws ends the walk, and later nodes are not visited.
 - `Argument.Subcommand.Choice` keeps its declarations in the order given.
 - A checked `Argument.Name.Long` starts with an ASCII letter, followed only by ASCII letters, ASCII digits and hyphens. A checked `Argument.Name.Short` is one ASCII letter or digit. The `_unchecked` initializers skip these checks. The `literal` factories run them and stop the program on an invalid name.
-- `Argument.Option.environment` holds only the name of an environment variable. The `Argument.Environment.Variable.Name` initializer stores that name's underlying string.
+- `Argument.Option.environment` holds only the names of environment variables, in the order given; an option with none has the empty list. The `Argument.Environment.Variable.Name` initializer stores each name's underlying string.
 - Every `Argument.Error` has severity `.error`.
 - `Argument.Parseable.init?(argument:)` returns nil for text it cannot convert; an `Optional` parses as its wrapped type, and serializes `nil` as the empty string.

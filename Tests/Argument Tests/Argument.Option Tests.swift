@@ -30,12 +30,12 @@ extension Argument.Option<Int> {
                 #expect(option.arity == .exactly(1))
             }
 
-            @Test func `environment variable defaults to nil`() throws(Argument.Name.Long.Error) {
+            @Test func `environment variables default to none`() throws(Argument.Name.Long.Error) {
                 let option = Argument.Option<Int>(
                     name: .long(try .init("count")),
                     placeholder: "count"
                 )
-                #expect(option.environment == nil)
+                #expect(option.environment.isEmpty)
             }
 
             @Test func `environment variable carries name when supplied`() throws(Argument.Name.Long
@@ -45,9 +45,18 @@ extension Argument.Option<Int> {
                 let option = Argument.Option<Int>(
                     name: .long(try .init("count")),
                     placeholder: "count",
-                    environment: varName
+                    environment: [varName]
                 )
-                #expect(option.environment == varName)
+                #expect(option.environment == [varName])
+            }
+
+            @Test func `environment variables keep their order`() throws(Argument.Name.Long.Error) {
+                let option = Argument.Option<Int>(
+                    name: .long(try .init("count")),
+                    placeholder: "count",
+                    environment: ["MYAPP_COUNT", "COUNT"]
+                )
+                #expect(option.environment == ["MYAPP_COUNT", "COUNT"])
             }
         }
 

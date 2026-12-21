@@ -27,10 +27,10 @@
                         placeholder: "count",
                         arity: arity,
                         help: .init(defaults: "3"),
-                        environment: environment
+                        environment: [environment]
                     )
                     #expect(option.arity == arity)
-                    #expect(option.environment == "APP_COUNT")
+                    #expect(option.environment == ["APP_COUNT"])
                     #expect(option.help.defaults == "3")
                 }
 
@@ -46,7 +46,7 @@
                         name: .long(.literal("counts")),
                         placeholder: "count",
                         arity: .range(lower...Cardinal.max),
-                        environment: environment
+                        environment: [environment]
                     )
                     guard case .range(let bounds) = option.arity else {
                         Issue.record("Expected the dynamic closed arity bounds")
@@ -57,7 +57,7 @@
                     #expect(bounds.contains(lower))
                     #expect(bounds.contains(Cardinal.max))
                     #expect("\(bounds.lowerBound)" == "\(raw)")
-                    #expect(option.environment == "APP_COUNTS")
+                    #expect(option.environment == ["APP_COUNTS"])
                 }
 
                 @Test func `Typed environment options retain their default exact arity`() {
@@ -65,10 +65,10 @@
                     let option = Argument.Option<Int>(
                         name: .long(.literal("count")),
                         placeholder: "count",
-                        environment: environment
+                        environment: [environment]
                     )
                     #expect(option.arity == .exactly(1))
-                    #expect(option.environment == "APP_COUNT")
+                    #expect(option.environment == ["APP_COUNT"])
                 }
             }
         }

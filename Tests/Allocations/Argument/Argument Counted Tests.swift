@@ -25,7 +25,7 @@
             let subcommand = Argument.Subcommand<Int>(name: "run")
             let empty = Argument.Schema.Empty()
             let pair = Pair(flag, empty)
-            let definition = Argument.Schema.Definition<Int, Argument.Flag>(nodes: flag)
+            let definition = Argument.Schema.Definition<Int, Argument.Flag> { flag }
             Self.record("Argument.Flag.accept(_:)", expected: 0) {
                 var tally = Tally()
                 flag.accept(&tally)

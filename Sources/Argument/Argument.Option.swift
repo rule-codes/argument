@@ -58,3 +58,5 @@ extension Argument {
         }
     }
 #endif
+
+extension Argument.Option: Swift.Hashable where V: Swift.Hashable {}

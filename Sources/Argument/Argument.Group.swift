@@ -20,3 +20,6 @@ extension Argument {
         }
     }
 }
+
+extension Argument.Group: Swift.Equatable where G: Swift.Equatable {}
+extension Argument.Group: Swift.Hashable where G: Swift.Hashable {}

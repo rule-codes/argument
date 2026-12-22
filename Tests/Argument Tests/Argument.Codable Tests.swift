@@ -25,6 +25,20 @@ struct `Argument.Codable Tests` {
     }
 
     @Test
+    func `A value's argument text parses back to the value`() {
+        func returns<Value: Argument.Codable & Equatable>(_ values: Value...) -> Bool {
+            values.allSatisfy { Value(argument: $0.argument) == $0 }
+        }
+        #expect(returns(true, false))
+        #expect(returns(Int32.min, 0, .max))
+        #expect(returns(Int64.min, 0, .max))
+        #expect(returns(UInt.min, .max))
+        #expect(returns(UInt16.min, .max))
+        #expect(returns(-0.1, Double.leastNonzeroMagnitude, .greatestFiniteMagnitude, .infinity))
+        #expect(returns(-0.1, Float.leastNonzeroMagnitude, .greatestFiniteMagnitude, .infinity))
+    }
+
+    @Test
     func `UInt parses non-negative`() {
         #expect(UInt(argument: "42") == 42)
         #expect(UInt(argument: "-1") == nil)

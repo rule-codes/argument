@@ -28,3 +28,5 @@ extension Argument {
         }
     }
 }
+
+extension Argument.Positional: Swift.Hashable where V: Swift.Hashable {}

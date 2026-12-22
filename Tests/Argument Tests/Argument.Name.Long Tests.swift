@@ -27,6 +27,11 @@ extension `Argument.Name.Long Tests` {
                 #expect(name.string == "v2")
             }
 
+            @Test func `unchecked initializer bypasses validation`() {
+                let name = Argument.Name.Long(_unchecked: "dry_run")
+                #expect(name.string == "dry_run")
+            }
+
             @Test func `literal factory constructs validated name without try`() {
                 let name = Argument.Name.Long.literal("verbose")
                 #expect(name.string == "verbose")

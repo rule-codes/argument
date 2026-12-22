@@ -37,13 +37,10 @@ extension Argument.Name.Long {
 
     @inlinable
     public static func literal(_ name: StaticString) -> Argument.Name.Long {
-        let string = "\(name)"
         do throws(Error) {
-            return try Argument.Name.Long(string)
+            return try Argument.Name.Long("\(name)")
         } catch {
-            preconditionFailure(
-                "Argument.Name.Long.literal: '\(string)' is not a valid GNU long option name (\(error))"
-            )
+            preconditionFailure()
         }
     }
 }

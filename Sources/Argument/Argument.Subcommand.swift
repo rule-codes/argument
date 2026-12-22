@@ -24,3 +24,6 @@ extension Argument {
         }
     }
 }
+
+extension Argument.Subcommand: Swift.Equatable where S: Swift.Equatable {}
+extension Argument.Subcommand: Swift.Hashable where S: Swift.Hashable {}

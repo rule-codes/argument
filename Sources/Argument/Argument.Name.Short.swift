@@ -29,9 +29,7 @@ extension Argument.Name.Short {
         do throws(Error) {
             return try Argument.Name.Short(name)
         } catch {
-            preconditionFailure(
-                "Argument.Name.Short.literal: '\(name)' is not a single ASCII alphanumeric (\(error))"
-            )
+            preconditionFailure()
         }
     }
 }

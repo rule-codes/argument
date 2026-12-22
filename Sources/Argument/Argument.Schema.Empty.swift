@@ -14,3 +14,6 @@ extension Argument.Schema.Empty: Argument.Schema.Node {
         _ visitor: inout Visitor
     ) throws(Visitor.Failure) {}
 }
+
+extension Argument.Schema.Empty: Swift.Equatable {}
+extension Argument.Schema.Empty: Swift.Hashable {}

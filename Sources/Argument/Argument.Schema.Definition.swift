@@ -5,11 +5,6 @@ extension Argument.Schema {
         public let nodes: Nodes
 
         @inlinable
-        public init(nodes: Nodes) {
-            self.nodes = nodes
-        }
-
-        @inlinable
         public init<Failure: Swift::Error>(
             @Argument.Schema.Builder nodes: () throws(Failure) -> Nodes
         ) throws(Failure) {

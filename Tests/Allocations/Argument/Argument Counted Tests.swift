@@ -78,7 +78,10 @@
             let end: Text.Position = 6
             let range = try Text.Range(start: start, end: end)
             let cardinal = Cardinal(42)
-            Self.record("Argument.Option.init(name:placeholder:arity:visibility:help:environment:)", expected: 2) {
+            Self.record(
+                "Argument.Option.init(name: Argument.Name, placeholder: String, arity: Argument.Arity, visibility: Argument.Visibility, help: Argument.Help, environment: [Argument.Environment.Variable.Name])",
+                expected: 1
+            ) {
                 Benchmark.consume(Argument.Option<Int>(name: name, placeholder: "n", environment: [variable]))
             }
             Self.record("Argument.Position.init(argvIndex:byteOffset:)", expected: 0) {

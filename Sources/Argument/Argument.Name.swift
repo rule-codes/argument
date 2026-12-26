@@ -30,3 +30,14 @@ extension Argument.Name {
         }
     }
 }
+
+extension Argument.Name {
+
+    public var spelling: Swift.String {
+        switch self {
+        case .short(let short): "-\(short.character)"
+        case .long(let long): "--\(long.string)"
+        case .both(let short, let long): "-\(short.character), --\(long.string)"
+        }
+    }
+}

@@ -31,6 +31,13 @@ extension `Argument.Name Tests` {
                 #expect(name.long?.string == "verbose")
             }
 
+            @Test func `spelling writes each form with its dashes`() {
+                #expect(Argument.Name.short(.literal("v")).spelling == "-v")
+                #expect(Argument.Name.long(.literal("verbose")).spelling == "--verbose")
+                let both = Argument.Name.both(short: .literal("v"), long: .literal("verbose"))
+                #expect(both.spelling == "-v, --verbose")
+            }
+
             @Test func `Argument.Name.Long.literal constructs validated long name without try`() {
                 let name = Argument.Name.Long.literal("verbose")
                 #expect(name.string == "verbose")

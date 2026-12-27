@@ -46,10 +46,7 @@ let package = Package(
             name: "Argument",
             dependencies: [
                 .product(name: "Pair", package: "pair"),
-                .product(
-                    name: "Diagnostic",
-                    package: "diagnostic"
-                ),
+                .product(name: "Diagnostic", package: "diagnostic", condition: .when(traits: ["Diagnostic"])),
                 .product(
                     name: "Index",
                     package: "index"
@@ -62,15 +59,9 @@ let package = Package(
                     name: "Ordinal",
                     package: "ordinal"
                 ),
-                .product(
-                    name: "Tagged",
-                    package: "tagged"
-                ),
-                .product(
-                    name: "Finite",
-                    package: "finite"
-                ),
-                .product(name: "Text", package: "text"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Tagged"])),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(name: "Text", package: "text", condition: .when(traits: ["Text"])),
                 .product(name: "Cardinal", package: "cardinal"),
             ],
             path: "Sources/Argument"
@@ -88,7 +79,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Argument"),
                 .target(name: "Argument Test Support"),
-                .product(name: "Diagnostic", package: "diagnostic"),
+                .product(name: "Diagnostic", package: "diagnostic", condition: .when(traits: ["Diagnostic"])),
                 .product(name: "Index", package: "index"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Ordinal", package: "ordinal"),

@@ -15,21 +15,15 @@ extension Argument.Name.Short {
 
     @inlinable
     public init(_ character: Character) throws(Error) {
-        guard character.isASCII, character.isLetter || character.isNumber else {
-            throw .notASCIIAlphanumeric(found: character)
-        }
-        self.character = character
+        if let error = Error(character) { throw error }
+        self.init(_unchecked: character)
     }
 }
 
 extension Argument.Name.Short {
 
     @inlinable
-    public static func literal(_ name: Character) -> Argument.Name.Short {
-        do throws(Error) {
-            return try Argument.Name.Short(name)
-        } catch {
-            preconditionFailure()
-        }
+    public static func literal(_ name: Literal) -> Argument.Name.Short {
+        name.name
     }
 }

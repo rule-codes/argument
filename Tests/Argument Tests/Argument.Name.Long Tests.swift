@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import Argument
@@ -72,6 +73,19 @@ extension `Argument.Name.Long Tests` {
                 #expect(throws: Argument.Name.Long.Error.invalidCharacter(found: "ø")) {
                     _ = try Argument.Name.Long("nøde")
                 }
+            }
+
+            #if os(macOS) || os(Linux) || os(Windows)
+                @Test(.hang)
+                func `A literal that is no long name stops the program`() async {
+                    await #expect(processExitsWith: .failure) { _ = Argument.Name.Long.literal("") }
+                    await #expect(processExitsWith: .failure) { _ = Argument.Name.Long.literal("9") }
+                    await #expect(processExitsWith: .failure) { _ = Argument.Name.Long.literal("a_") }
+                }
+            #endif
+
+            @Test func `The shortest long name is one letter`() {
+                #expect(Argument.Name.Long.literal("a").string == "a")
             }
         }
 

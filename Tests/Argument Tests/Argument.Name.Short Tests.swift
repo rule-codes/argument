@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import Argument
@@ -60,6 +61,14 @@ extension `Argument.Name.Short Tests` {
                     _ = try Argument.Name.Short("-")
                 }
             }
+
+            #if os(macOS) || os(Linux) || os(Windows)
+                @Test(.hang)
+                func `A literal that is no short name stops the program`() async {
+                    await #expect(processExitsWith: .failure) { _ = Argument.Name.Short.literal("-") }
+                    await #expect(processExitsWith: .failure) { _ = Argument.Name.Short.literal("ø") }
+                }
+            #endif
         }
 
         @Suite struct Integration {}

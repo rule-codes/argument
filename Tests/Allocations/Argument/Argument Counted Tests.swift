@@ -66,6 +66,9 @@
                 pair.accept(&tally)
                 Benchmark.consume(tally.visits)
             }
+            Self.record("Argument.Schema.Builder.buildPartialBlock(accumulated:next:)", expected: 0) {
+                Benchmark.consume(Argument.Schema.Builder.buildPartialBlock(accumulated: group, next: empty).first)
+            }
         }
 
         @Test

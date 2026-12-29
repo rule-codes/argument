@@ -4,13 +4,17 @@ Use this package when you need the vocabulary for describing a command line, not
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/argument", branch: "main")`
 - `.product(name: "Argument", package: "argument")`
 - `.product(name: "Argument Test Support", package: "argument")`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -51,8 +55,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Argument.Name` (enum)
 - `Argument.Name.Long` (struct)
 - `Argument.Name.Long.Error` (enum)
+- `Argument.Name.Long.Literal` (struct)
 - `Argument.Name.Short` (struct)
 - `Argument.Name.Short.Error` (enum)
+- `Argument.Name.Short.Literal` (struct)
 - `Argument.Option` (struct)
 - `Argument.Parseable` (protocol)
 - `Argument.Position` (struct)

@@ -22,3 +22,6 @@ extension Argument.Schema.Definition {
         try nodes.accept(&visitor)
     }
 }
+
+extension Argument.Schema.Definition: Swift.Equatable where Root: Swift.Equatable, Nodes: Swift.Equatable {}
+extension Argument.Schema.Definition: Swift.Hashable where Root: Swift.Hashable, Nodes: Swift.Hashable {}

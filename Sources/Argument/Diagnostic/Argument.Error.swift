@@ -3,7 +3,7 @@
 
     extension Argument {
 
-        public enum Error: Swift::Error, Sendable, Hashable, Equatable {
+        public enum Error: Swift::Error, Hashable, Equatable {
 
             case unknownOption(name: String, position: Argument.Position)
 

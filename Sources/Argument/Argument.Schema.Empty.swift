@@ -1,6 +1,6 @@
 extension Argument.Schema {
 
-    public struct Empty: Sendable {
+    public struct Empty {
 
         @inlinable
         public init() {}

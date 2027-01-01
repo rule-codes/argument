@@ -1,16 +1,16 @@
 [
   {
     "place": "Sources/Argument/Argument.Name.Long.Literal.swift init precondition",
-    "digest": "fc47e3db6f57c626-50fee59a414d8d91",
+    "digest": "ac5247227aa53c80-ddca42b6ac909881",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes this initializer: it can neither throw nor return nothing, so a literal that is no long name stops the program. Text that is no literal goes through Argument.Name.Long.init(_:), which throws. An exit test holds the boundary.",
-    "writer": 9673
+    "writer": 11718
   },
   {
     "place": "Sources/Argument/Argument.Name.Short.Literal.swift init precondition",
-    "digest": "a391ec01848fff26-353ad04b9e4474b1",
+    "digest": "97dfd362d6eaa122-3f0415d7df0a365a",
     "claim": "precondition",
     "reason": "ExpressibleByExtendedGraphemeClusterLiteral fixes this initializer: it can neither throw nor return nothing, so a literal that is no short name stops the program. A character that is no literal goes through Argument.Name.Short.init(_:), which throws. An exit test holds the boundary.",
-    "writer": 9673
+    "writer": 11718
   }
 ]

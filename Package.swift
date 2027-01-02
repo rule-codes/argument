@@ -71,7 +71,8 @@ let package = Package(
         .target(
             name: "Argument Test Support",
             dependencies: [
-                .target(name: "Argument")
+                .target(name: "Argument"),
+                .product(name: "Finite Test Support", package: "finite", condition: .when(traits: ["Finite"])),
             ],
             path: "Tests/Support"
         ),

@@ -1,6 +1,6 @@
 extension Argument.Schema {
 
-    public struct Recording: Sendable {
+    public struct Recording: Sendable, Equatable {
 
         public private(set) var events: [Event]
 
